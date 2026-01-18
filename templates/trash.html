@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Trash{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"> წაშლილი ტექნიკა</h2>
+
+{% for device in devices %}
+<div class="card mb-3 p-3 bg-secondary text-white">
+  <b>{{ device.title }}</b>
+
+ <form method="post" action="{{ url_for('restore', id=device.id) }}">
+    <button class="btn btn-success btn-sm">აღდგენა</button>
+</form>
+</div>
+{% endfor %}
+{% endblock %}

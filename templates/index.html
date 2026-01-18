@@ -1,0 +1,893 @@
+
+
+
+    {% extends "base.html" %}
+{% block title %}Game Shop{% endblock %}
+
+{% block content %}
+<title>Game Shop</title>
+      <div style="background-color:#0f17a; min-height:100vh; width:100%;">
+
+  <div class="container py-4">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+ <form id="searchForm" class="d-flex mb-4" role="search" style="width:400px;">
+  <input id="searchInput" class="form-control me-2" type="search" placeholder="Search game...">
+  <button class="btn btn-outline-success" type="submit">Search</button>
+</form>
+   <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const form = document.getElementById("searchForm");
+  const searchInput = document.getElementById("searchInput");
+  const cards = document.querySelectorAll(".col[data-category]");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); //
+
+    const query = searchInput.value.toLowerCase().trim();
+
+    cards.forEach(col => {
+      const title = col.querySelector(".card-title").innerText.toLowerCase();
+      const card = col.querySelector(".card");
+
+      if (query !== "" && title.includes(query)) {
+        col.style.display = "block";
+        card.classList.add("highlight");
+        card.classList.remove("dim");
+
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (query === "") {
+        col.style.display = "block";
+        card.classList.remove("highlight");
+        card.classList.remove("dim");
+      } else {
+        card.classList.add("dim");
+        card.classList.remove("highlight");
+      }
+    });
+  });
+
+});
+</script>
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll("[data-category]");
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const filter = button.getAttribute("data-filter");
+
+      cards.forEach(card => {
+        if (filter === "all" || card.getAttribute("data-category") === filter) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  });
+
+});
+</script>
+
+
+
+
+
+
+
+      <div class="mb-4 d-flex gap-2 flex-wrap">
+  <button class="btn btn-outline-info filter-btn" data-filter="all">ყველა</button>
+  <button class="btn btn-outline-warning filter-btn" data-filter="shooter"> Shooter</button>
+  <button class="btn btn-outline-success filter-btn" data-filter="sports"> Sports</button>
+<button class="btn btn-outline-primary filter-btn" data-filter="cars">
+  Cars
+</button>
+</div>
+
+<section class="">
+  <h2 style="" class="ug-title"> Popular Games</h2>
+
+
+
+
+
+
+
+    <div class="row row-cols-1 row-cols-md-2 g-4 mt-3">
+
+<div class="col" data-category="shooter">
+  <a href="{{ url_for('game1') }}" style="text-decoration:none;">
+    <div class="card bg-dark text-white border-0">
+      <img src="{{ url_for('static', filename='GTAV-Review.jpg') }}" class="card-img-top">
+      <div class="card-body">
+        <h5 class="card-title" style="color:#00bfff; text-shadow:0 0 10px #00bfff;">
+          GTA 5
+        </h5>
+        <p class="card-text text-white">
+          Open-world action game set in Los Santos with missions and free roam gameplay and free roam gameplay
+        </p>
+      </div>
+    </div>
+  </a>
+</div>
+
+      <div class="col" data-category="shooter">
+          <a href="{{ url_for('game2') }}" style="text-decoration:none;">
+        <div class="card bg-dark text-white border-0">
+          <img src="{{ url_for('static', filename='BO-CONFIRMATION-TOUT.jpg') }}" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title" style="color:orange; text-shadow:0 0 10px orange;">
+              Call Of Duty
+            </h5>
+            <p class="card-text text-white">
+              Popular FPS series focusing on secret missions and global conflicts on secret missions and global conflicts
+            </p>
+          </div>
+        </div>
+          </a>
+      </div>
+
+      <div class="col" data-category="sports">
+          <a href="{{ url_for('game3') }}" style="text-decoration:none;">
+        <div class="card bg-dark text-white border-0">
+          <img src="{{ url_for('static', filename='capsule_616x353.jpg') }}" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title" style="color:#00ff00; text-shadow:0 0 10px #00ff00;">
+              EA Sports FC 25
+            </h5>
+            <p class="card-text text-white">
+              The latest football simulation game from EA Sports
+            </p>
+          </div>
+        </div>
+               </a>
+      </div>
+
+      <div class="col" data-category="sports" >
+          <a href="{{ url_for('game4') }}" style="text-decoration:none;">
+        <div class="card bg-dark text-white border-0">
+          <img src="{{ url_for('static', filename='36ed2eda6185435322623473185b7ec765875be46b9b3a83.avif') }}" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title" style="color:red; text-shadow:0 0 10px red;">
+              UFC 5
+            </h5>
+            <p class="card-text text-white">
+              Legendary fighting game with brutal combat mechanics
+            </p>
+          </div>
+        </div>
+              </a>
+      </div>
+
+    </div>
+
+
+
+
+
+     <div class="row row-cols-1 row-cols-md-2 g-4 mt-3">
+
+<div class="col" data-category="shooter">
+  <a href="{{ url_for('game', game_id=5) }}" style="text-decoration:none;">
+    <div class="card bg-dark text-white border-0">
+      <img src="{{ url_for('static', filename='the-future-of-fortnite-is-here-1920x1080-fd281a65c8ef.jpg') }}" class="card-img-top">
+      <div class="card-body">
+        <h5 class="card-title" style="color:#00bfff; text-shadow:0 0 10px #00bfff;">
+          Fortnite
+        </h5>
+        <p class="card-text text-white">
+          Open-world action game where you can build and defeat other people
+        </p>
+      </div>
+    </div>
+  </a>
+</div>
+
+      <div class="col" data-category="shooter">
+          <a href="{{ url_for('game6') }}" style="text-decoration:none;">
+        <div class="card bg-dark text-white border-0">
+          <img src="{{ url_for('static', filename='RDR_Hero_FPO.jpg') }}" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title" style="color:orange; text-shadow:0 0 10px orange;">
+              RED DEAD REDEMPTION
+            </h5>
+            <p class="card-text text-white">
+              a highly acclaimed action-adventure video game series by Rockstar Games series by Rockstar Games
+            </p>
+          </div>
+        </div>
+              </a>
+      </div>
+
+      <div class="col" data-category="cars">
+          <a href="{{ url_for('game7') }}" style="text-decoration:none;">
+        <div class="card bg-dark text-white border-0">
+          <img src="{{ url_for('static', filename='ForzaHorizon5Header.jpg') }}" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title" style="color:#00ff00; text-shadow:0 0 10px #00ff00;">
+              FORZA HORAIZON 5
+            </h5>
+            <p class="card-text text-white">
+              a massive open-world racing game set in a stunning, diverse representation of Mexico
+            </p>
+          </div>
+        </div>
+              </a>
+      </div>
+
+      <div class="col" data-category="cars">
+          <a href="{{ url_for('game8') }}" style="text-decoration:none;">
+        <div class="card bg-dark text-white border-0">
+          <img src="{{ url_for('static', filename='EGS_RocketLeague_PsyonixLLC_S1_2560x1440-4c231557ef0a0626fbb97e0bd137d837.jpg') }}" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title" style="color:red; text-shadow:0 0 10px red;">
+              ROCKET LEAGUE
+            </h5>
+            <p class="card-text text-white">
+               a popular, fast-paced vehicular soccer video game by Psyonix where rocket-powered cars play soccer
+            </p>
+          </div>
+        </div>
+               </a>
+      </div>
+
+    </div>
+
+
+
+
+
+
+<section class="ug-section">
+  <h2 class="ug-title"> Upcoming Games</h2>
+
+  <div class="ug-grid">
+    <div class="ug-card">
+      <img src="{{ url_for('static', filename='gta6.jpg') }}">
+      <div class="ug-body">
+        <h4>GTA VI</h4>
+        <span>Coming 2026</span>
+      </div>
+    </div>
+
+    <div class="ug-card">
+
+      <img src="{{ url_for('static', filename='forza6.jpg') }}">
+      <div class="ug-body">
+        <h4>Forza Horaizon 6</h4>
+        <span>New Generation</span>
+      </div>
+
+    </div>
+
+    <div class="ug-card">
+      <img src="{{ url_for('static', filename='residentevil.jpg') }}">
+      <div class="ug-body">
+        <h4>Resident Evil Requiem (Resident Evil 9)</h4>
+        <span>Season Update</span>
+      </div>
+    </div>
+
+    <div class="ug-card">
+      <img src="{{ url_for('static', filename='batmanlego.avif') }}">
+      <div class="ug-body">
+        <h4>Lego Batman: Legacy of the Dark Knight</h4>
+        <span>Story Continues</span>
+      </div>
+    </div>
+
+    <div class="ug-card">
+      <img src="{{ url_for('static', filename='metrodbeyond.avif') }}">
+      <div class="ug-body">
+        <h4>Metroid Prime 4: Beyond</h4>
+        <span>Next Map</span>
+      </div>
+    </div>
+
+    <div class="ug-card">
+      <img src="{{ url_for('static', filename='firstlight.jpg') }}">
+      <div class="ug-body">
+        <h4>007 First Light</h4>
+        <span>New Mode</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== UPCOMING GAMES (ISOLATED CSS) ===== */
+.ug-section {
+  margin: 80px auto;
+  padding: 50px 30px;
+  background: #020617;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(56,189,248,0.15);
+}
+
+.ug-title {
+  text-align: center;
+  color: #38bdf8;
+  font-size: 32px;
+  margin-bottom: 40px;
+  text-shadow: 0 0 12px rgba(56,189,248,0.7);
+}
+
+.ug-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.ug-card {
+  background: #0f172a;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border: 1px solid #1e293b;
+}
+
+.ug-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.ug-body {
+  padding: 18px;
+  text-align: center;
+}
+
+.ug-body h4 {
+  color: white;
+  margin-bottom: 6px;
+}
+
+.ug-body span {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.ug-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(56,189,248,0.35);
+  border-color: #38bdf8;
+}
+
+.ug-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .ug-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .ug-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+
+
+
+
+<hr class="my-5">
+
+<style>
+  .extra-section {
+
+    border-radius: 16px;
+    padding: 40px 30px;
+    box-shadow: 0 0 30px rgba(56,189,248,0.15);
+  }
+
+  .extra-card {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .extra-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(56,189,248,0.25);
+    border-color: #38bdf8;
+  }
+
+  .extra-icon {
+    font-size: 40px;
+    color: #38bdf8;
+    margin-bottom: 15px;
+  }
+
+  .extra-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .extra-text {
+    color: #cbd5f5;
+    font-size: 15px;
+  }
+</style>
+
+<div class="extra-section mt-5">
+  <h3 class="text-center mb-4">რატომ Game Shop?</h3>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="extra-card">
+        <div class="extra-icon">⚡</div>
+        <div class="extra-title">სწრაფი მიწოდება</div>
+        <div class="extra-text">
+          შეკვეთა იგზავნება მაქსიმუმ 24 საათში საქართველოს მასშტაბით
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="extra-card">
+        <div class="extra-icon">🛡️</div>
+        <div class="extra-title">გარანტია</div>
+        <div class="extra-text">
+          ყველა ტექნიკას მოყვება ოფიციალური გარანტია
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="extra-card">
+        <div class="extra-icon">🎮</div>
+        <div class="extra-title">გეიმერებზე მორგებული</div>
+        <div class="extra-text">
+          მხოლოდ Top ხარისხის გეიმინგ ტექნიკა და აქსესუარები
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<style>
+  .feature-section {
+    margin-top: 80px;
+  }
+
+  .feature-card {
+    background: #020617;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    box-shadow: 0 0 35px rgba(0,0,0,0.5);
+  }
+
+  .feature-card img {
+    width: 45%;
+    border-radius: 14px;
+  }
+
+  .feature-text {
+    width: 55%;
+    color: white;
+  }
+
+  .feature-text h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #38bdf8;
+    text-shadow: 0 0 10px #38bdf8;
+  }
+
+  .feature-text p {
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .reverse {
+    flex-direction: row-reverse;
+  }
+
+  @media (max-width: 768px) {
+    .feature-card,
+    .reverse {
+      flex-direction: column;
+    }
+
+    .feature-card img,
+    .feature-text {
+      width: 100%;
+    }
+  }
+</style>
+
+<div class="feature-section">
+
+
+  <div class="feature-card">
+    <img style="width:400px" src="{{ url_for('static', filename='ChatGPT Image Dec 29, 2025, 02_06_05 PM.png') }}">
+    <div class="feature-text">
+      <h3>ჩვენს შესახებ</h3>
+      <p>
+        🎮 ჩვენს შესახებ:
+
+Game Shop არის ადგილი, სადაც გეიმინგი იწყება.
+ჩვენ შევქმენით ეს პლატფორმა ყველა იმ ადამიანისთვის, ვისაც თამაშები არა უბრალოდ გართობა, არამედ ცხოვრების სტილია.
+ჩვენთან იპოვი:
+ ყველაზე პოპულარულ და ახალ თამაშებს
+ კლასიკურ და თანამედროვე გეიმინგ გამოცდილებას
+ მაღალი ხარისხის კონტენტს ყველა გეიმერისთვის
+      </p>
+    </div>
+  </div>
+
+
+  <div class="feature-card reverse">
+    <img src="{{ url_for('static', filename='Best-PC-Accessories-Required-for-Gaming.jpg') }}">
+    <div class="feature-text">
+      <h3>რას ნახავ ჩვენთან</h3>
+      <p>
+
+
+ჩვენთან დაგხვდება ყველაფერი, რაც ნამდვილ გეიმერს სჭირდება:
+ პოპულარული და ახალი თამაშები — ყველაზე მოთხოვნადი ტიტულები ერთ სივრცეში
+ სხვადასხვა ჟანრი — Action, FPS, Sports, Fighting, Adventure და სხვა
+ ხარისხიანი შერჩევა — მხოლოდ სანდო და პოპულარული თამაშები
+ თანამედროვე გეიმინგ კონტენტი — მუდმივად განახლებული კატალოგი
+ მარტივი და კომფორტული ინტერფეისი — სწრაფი ძიება და მარტივი ნავიგაცია
+ჩვენი პლატფორმა შექმნილია იმისთვის, რომ შენ სწრაფად იპოვო სასურველი თამაში და მიიღო მაქსიმალური გეიმინგ გამოცდილება.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+
+
+
+
+
+   <footer style="background:#0f172a; border-top:1px solid #1e293b; margin-top:60px;">
+  <div style="
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:30px;
+    color:#cbd5f5;
+    font-family:Arial, sans-serif;
+  ">
+
+
+    <div>
+      <h3 style="color:#38bdf8; margin-bottom:15px;">🎮 Game Shop</h3>
+      <p style="line-height:1.6; font-size:14px;">
+        შენი გეიმინგ სივრცე — თამაშები, მოწყობილობები და ყველაფერი,
+        რაც ნამდვილ გეიმერს სჭირდება.
+      </p>
+    </div>
+
+
+    <div>
+      <h4 style="color:white; margin-bottom:15px;">ნავიგაცია</h4>
+      <ul style="list-style:none; padding:0; line-height:2;">
+        <li><a href="/" style="color:#94a3b8; text-decoration:none;">მთავარი</a></li>
+        <li><a href="/devices" style="color:#94a3b8; text-decoration:none;">Devices</a></li>
+        <li><a href="" style="color:#94a3b8; text-decoration:none;">ჩვენს შესახებ</a></li>
+        <li><a href="" style="color:#94a3b8; text-decoration:none;">კონტაქტი</a></li>
+      </ul>
+    </div>
+
+    <!-- Info -->
+    <div>
+      <h4 style="color:white; margin-bottom:15px;">რატომ ჩვენ?</h4>
+      <ul style="list-style:none; padding:0; line-height:2; font-size:14px;">
+        <li>🔥 თანამედროვე თამაშები</li>
+        <li>⚡ სწრაფი ნავიგაცია</li>
+        <li>🎯 გეიმერზე მორგებული დიზაინი</li>
+      </ul>
+    </div>
+
+   <div>
+  <h4 style="color:white; margin-bottom:15px; text-align:center;">TBC EDUCATION LOGO</h4>
+  <div style="display:flex; justify-content:center;">
+    <a href="https://tbcbank.ge/ka/tbc-education"
+       style="display:inline-block;
+              background: #0d6efd;
+              padding: 10px;
+              border-radius: 16px;
+              transition: all 0.3s ease;
+              box-shadow: 0 4px 15px rgba(0,123,255,0.4);">
+
+      <img src="{{ url_for('static', filename='tbc-logo.png') }}"
+           alt="TBC Logo"
+           style="width:50px;
+                  height:50px;
+                  object-fit:cover;
+                  border-radius:12px;
+                  transition: transform 0.3s ease;">
+    </a>
+  </div>
+</div>
+
+<script>
+  const tbcLogo = document.querySelector('a[href="https://tbcbank.ge/ka/tbc-education"] img');
+  tbcLogo.addEventListener('mouseover', () => {
+    tbcLogo.style.transform = 'scale(1.15)';
+  });
+  tbcLogo.addEventListener('mouseout', () => {
+    tbcLogo.style.transform = 'scale(1)';
+  });
+</script>
+
+  </div>
+
+
+  <div style="
+    text-align:center;
+    padding:15px;
+    font-size:13px;
+    color:#64748b;
+    border-top:1px solid #1e293b;
+  ">
+    © 2026 Game Shop • All rights reserved
+  </div>
+</footer>
+
+  </div>
+</div>
+<button id="scrollTopBtn"
+        title="Scroll to top"
+        style="
+          position: fixed;
+          bottom: 30px;
+          right: 30px;
+          z-index: 1000;
+          border: none;
+          outline: none;
+          background-color: #0d6efd;
+          color: white;
+          cursor: pointer;
+          padding: 12px 16px;
+          border-radius: 50%;
+          font-size: 18px;
+          box-shadow: 0 4px 15px rgba(0,123,255,0.4);
+          transition: all 0.3s ease;
+          display: none;
+        ">
+  ↑
+</button>
+
+<script>
+  // Button
+  const scrollBtn = document.getElementById("scrollTopBtn");
+
+  // Show button when scrolled down 200px
+  window.onscroll = function() {
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      scrollBtn.style.display = "block";
+    } else {
+      scrollBtn.style.display = "none";
+    }
+  };
+
+  // Scroll to top when clicked
+  scrollBtn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+  // Hover effect
+  scrollBtn.addEventListener("mouseover", () => {
+    scrollBtn.style.transform = "scale(1.2)";
+    scrollBtn.style.backgroundColor = "#0b5ed7";
+  });
+  scrollBtn.addEventListener("mouseout", () => {
+    scrollBtn.style.transform = "scale(1)";
+    scrollBtn.style.backgroundColor = "#0d6efd";
+  });
+</script>
+<!-- Chatbot Button with Realistic Robot Image -->
+<div id="chatbot-toggle">
+  <img src="{{ url_for('static', filename='ChatGPT Image Jan 13, 2026, 01_07_56 PM.png') }}"
+       id="robot-img" alt="Robot" style="width:80px; height:80px; cursor:pointer;">
+</div>
+
+<!-- Chatbot Window -->
+<div id="chatbot">
+  <div id="chatbot-header">
+    GameBot 🎮
+    <span id="chatbot-close">✖</span>
+  </div>
+
+  <div id="chatbot-messages">
+    <div class="bot">
+      გამარჯობა 👋 მე ვარ GameBot, <br>შეგიძლია ნებისმიერი კითხვა დამისვა
+    </div>
+  </div>
+
+  <div id="chatbot-input">
+    <input type="text" id="chat-input" placeholder="შეტყობინება…">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<!-- Styles -->
+<style>
+  /* Toggle Button */
+  #chatbot-toggle {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 80px;
+    height: 80px;
+    z-index: 9999;
+  }
+
+  #robot-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(56,189,248,0.6);
+    transition: transform 0.2s ease;
+  }
+
+  #robot-img:hover {
+    transform: scale(1.1);
+  }
+
+  /* Chatbot Window */
+  #chatbot {
+    position: fixed;
+    bottom: 120px;
+    left: 20px;
+    width: 400px;
+    background: #0f172a;
+    border-radius: 14px;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 0 40px rgba(56,189,248,0.4);
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  #chatbot-header {
+    background: #38bdf8;
+    color: #0f172a;
+    padding: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #chatbot-messages {
+    padding: 10px;
+    height: 200px;
+    overflow-y: auto;
+    font-size: 14px;
+  }
+
+  .bot {
+    background: #1e293b;
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+
+  .user {
+    background: #38bdf8;
+    color: #0f172a;
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    text-align: right;
+  }
+
+  #chatbot-input {
+    display: flex;
+    border-top: 1px solid #1e293b;
+  }
+
+  #chatbot-input input {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    outline: none;
+  }
+
+  #chatbot-input button {
+    background: #38bdf8;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+</style>
+
+<!-- Scripts -->
+<script>
+  const toggle = document.getElementById("chatbot-toggle");
+  const chatbot = document.getElementById("chatbot");
+  const closeBtn = document.getElementById("chatbot-close");
+  const messages = document.getElementById("chatbot-messages");
+  const robotImg = document.getElementById("robot-img");
+
+  // Toggle chatbot
+  toggle.onclick = () => chatbot.style.display = "flex";
+  closeBtn.onclick = () => chatbot.style.display = "none";
+
+  // Eye movement effect on robot image (small tilt)
+  document.addEventListener("mousemove", e => {
+    const centerX = toggle.offsetLeft + toggle.offsetWidth / 2;
+    const centerY = toggle.offsetTop + toggle.offsetHeight / 2;
+    const dx = e.clientX - centerX;
+    const dy = e.clientY - centerY;
+    const angleX = dy * 0.05;
+    const angleY = -dx * 0.05;
+    robotImg.style.transform = `rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+  });
+
+  // Reset rotation when mouse leaves
+  toggle.addEventListener("mouseleave", () => {
+    robotImg.style.transform = "rotateX(0deg) rotateY(0deg)";
+  });
+
+  // Send message function
+  function sendMessage() {
+    const input = document.getElementById("chat-input");
+    const text = input.value.toLowerCase().trim();
+    if (!text) return;
+
+    messages.innerHTML += `<div class="user">${input.value}</div>`;
+    input.value = "";
+
+    let reply = "ვერ გავიგე 😅 სცადე: 'რომელ თამაშს მირჩევ?'";
+
+    if (text.includes("გამარჯობა") || text.includes("hello") || text.includes("hi")) {
+      const greetings = [
+        "გამარჯობა 👋 რით შემიძლია დაგეხმარო?"
+      ];
+      reply = greetings[Math.floor(Math.random() * greetings.length)];
+    } else if (text.includes("რომელ") && text.includes("თამაშ")) {
+      reply = "თუ Action გიყვარს – GTA V <br>შუთერი – CS2 <br>სთორი – RED DEAD REDEMPTION";
+    } else if (text.includes("ონლაინ")) {
+      reply = "ონლაინ თამაშებიდან გირჩევ: CS2, Valorant, Fortnite";
+    } else if (text.includes("სინგლ")) {
+      reply = "სინგლპლეიერისთვის სცადე: Red Dead Redemption 2 🤠";
+    }
+
+    setTimeout(() => {
+      messages.innerHTML += `<div class="bot">${reply}</div>`;
+      messages.scrollTop = messages.scrollHeight;
+    }, 600);
+  }
+</script>
+
+
+
+{% endblock %}

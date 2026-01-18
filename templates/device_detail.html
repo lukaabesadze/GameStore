@@ -1,0 +1,398 @@
+{% extends "base.html" %}
+{% block title %}{{ device.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card bg-dark text-white">
+ <div class="device-image-wrapper">
+  <img
+    src="{{ url_for('static', filename=device.image) }}"
+    class="device-tilt-img"
+    alt="{{ device.title }}"
+  >
+</div>
+
+<style>
+.device-image-wrapper {
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.device-tilt-img {
+  max-height: 450px;
+  width: auto;
+  object-fit: contain;
+  background: linear-gradient(135deg, #0d6efd, #38bdf8);
+  padding: 15px;
+  border-radius: 18px;
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+
+  box-shadow: 0 0 25px rgba(56,189,248,0.5);
+}
+
+.device-image-wrapper:hover .device-tilt-img {
+  box-shadow: 0 0 60px rgba(56,189,248,0.85);
+  filter: brightness(1.15) contrast(1.05);
+}
+</style>
+
+<script>
+const wrapper = document.querySelector(".device-image-wrapper");
+const img = document.querySelector(".device-tilt-img");
+
+wrapper.addEventListener("mousemove", (e) => {
+  const rect = wrapper.getBoundingClientRect();
+
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  const centerX = rect.width / 2;
+  const centerY = rect.height / 2;
+
+  const rotateX = ((y - centerY) / centerY) * -10;
+  const rotateY = ((x - centerX) / centerX) * 10;
+
+  img.style.transform = `
+    rotateX(${rotateX}deg)
+    rotateY(${rotateY}deg)
+    scale(1.01)
+  `;
+});
+
+wrapper.addEventListener("mouseleave", () => {
+  img.style.transform = `
+    rotateX(0deg)
+    rotateY(0deg)
+    scale(1)
+  `;
+});
+</script>
+
+   <div class="card-body text-white device-info-card" style="border-radius:0 0 15px 15px; padding:30px; transition: all 0.4s ease;">
+
+  <h2 class="mb-3" style="color:#38bdf8; font-weight:700; text-shadow: 0 0 8px #38bdf8; transition: all 0.4s ease;">
+    {{ device.title }}
+  </h2>
+
+  <p style="font-size:16px; line-height:1.8; color:#cbd5e1; max-width:600px; transition: all 0.4s ease;">
+    Elevate your gaming audio experience with <strong>{{ device.title }}</strong>.
+    Enjoy immersive sound, crystal-clear communication, and customizable EQ settings.
+    Whether wired or wireless, these headsets deliver precise spatial awareness and high-quality audio for every gaming session.
+    Optional 7.1 surround sound ensures you never miss a beat.
+  </p>
+
+
+
+  <a href="{{ url_for('devices') }}"
+     class="btn btn-outline-info mt-4"
+     style="padding:10px 25px; font-weight:600; border-radius:12px; transition: all 0.3s;">
+    ← უკან დაბრუნება
+  </a>
+
+<hr class="my-5" style="border-color:#38bdf8; opacity:0.3;">
+
+<h3 class="text-center mb-4"
+    style="color:#38bdf8; text-shadow:0 0 10px #38bdf8;">
+  სხვა აქსესუარები
+</h3>
+
+<div class="row g-4">
+
+  <!-- Card 1 -->
+  <div class="col-md-4">
+    <div class="card bg-dark text-white h-100 device-card">
+      <img src="{{ url_for('static', filename='keyboard.jpg') }}" class="card-img-top">
+      <div class="card-body">
+        <h5>Mechanical Keyboard Pro</h5>
+        <p>RGB მექანიკური კლავიატურა მაღალი რეაგირების სიჩქარით და გამძლე switch-ებით.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="col-md-4">
+    <div class="card bg-dark text-white h-100 device-card">
+      <img src="{{ url_for('static', filename='mouse.jpg') }}" class="card-img-top">
+      <div class="card-body">
+        <h5>Gaming Mouse X7</h5>
+        <p>ზუსტი სენსორი, რეგულირებადი DPI და ერგონომიული დიზაინი ხანგრძლივი სესიებისთვის.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="col-md-4">
+    <div class="card bg-dark text-white h-100 device-card">
+      <img src="{{ url_for('static', filename='headset.jpg') }}" class="card-img-top">
+      <div class="card-body">
+        <h5>Surround Headset 7.1</h5>
+        <p>ღრმა ბასი, კრისტალურად სუფთა ხმა და ხმაურის ჩამხშობი მიკროფონი.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4 -->
+  <div class="col-md-4">
+    <div class="card bg-dark text-white h-100 device-card">
+      <img src="{{ url_for('static', filename='monitor.jpg') }}" class="card-img-top">
+      <div class="card-body">
+        <h5>144Hz Gaming Monitor</h5>
+        <p>სწრაფი refresh rate და დაბალი latency კონკურენტული თამაშებისთვის.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 5 -->
+  <div class="col-md-4">
+    <div class="card bg-dark text-white h-100 device-card">
+      <img src="{{ url_for('static', filename='chair.jpg') }}" class="card-img-top">
+      <div class="card-body">
+        <h5>Ergonomic Gaming Chair</h5>
+        <p>მაქსიმალური კომფორტი ზურგისა და კისრის მხარდაჭერით.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 6 -->
+  <div class="col-md-4">
+    <div class="card bg-dark text-white h-100 device-card">
+      <img src="{{ url_for('static', filename='Best-PC-Accessories-Required-for-Gaming.jpg') }}" class="card-img-top">
+      <div class="card-body">
+        <h5>Streaming Kit</h5>
+        <p>პროფესიონალური განათება და მიკროფონი სტრიმინგისთვის.</p>
+      </div>
+    </div>
+  </div>
+  <!-- Card 7 -->
+  <div class="col-md-4">
+    <div class="card bg-dark text-white h-100 device-card">
+      <img src="{{ url_for('static', filename='asus-rog-phone-6-6-pro-black.webp') }}" class="card-img-top">
+      <div class="card-body">
+        <h5>Gaming Phone</h5>
+        <p>სწრაფი refresh rate და დაბალი latency კონკურენტული თამაშებისთვის.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 8 -->
+  <div class="col-md-4">
+    <div class="card bg-dark text-white h-100 device-card">
+      <img src="{{ url_for('static', filename='gaming-pc.jpg') }}" class="card-img-top">
+      <div class="card-body">
+        <h5>Ergonomic Gaming pc</h5>
+        <p>მაქსიმალური კომფორტი და ძლიერი კომპიუტერი.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 9 -->
+  <div class="col-md-4">
+    <div class="card bg-dark text-white h-100 device-card">
+      <img src="{{ url_for('static', filename='vpavic_4278_20201030_0120.webp') }}" class="card-img-top">
+      <div class="card-body">
+        <h5>PlayStation</h5>
+        <p>პროფესიონალური PLaystation სტრიმინგისთვის.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<style>
+    .device-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image wrapper */
+.device-card img {
+  width: 100%;
+  height: 220px;              /* ერთნაირი სიმაღლე ყველა ფოტოსთვის */
+  object-fit: cover;          /* პროპორცია დაცულია */
+  object-position: center;    /* ცენტრში დარჩეს */
+}
+
+/* Card body stays aligned */
+.device-card .card-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/* Gradient background + subtle glow */
+.device-info-card {
+  background: linear-gradient(145deg, #0f172a, #1e293b);
+  box-shadow: 0 10px 40px rgba(56,189,248,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover effect - elevate + glow */
+.device-info-card:hover {
+  transform: translateY(-5px) scale(1.001);
+  box-shadow: 0 25px 50px rgba(56,189,248,0.5);
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+}
+
+/* Optional subtle animated overlay glow */
+.device-info-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(56,189,248,0.15), transparent 70%);
+  transform: rotate(65deg);
+  transition: all 1s ease;
+  pointer-events: none;
+}
+
+.device-info-card:hover::before {
+  transform: rotate(0deg);
+}
+
+/* Button hover effect */
+.device-info-card .btn-outline-info:hover {
+  background-color: #38bdf8;
+  color: #0f172a;
+  box-shadow: 0 8px 20px rgba(56,189,248,0.6);
+  transform: scale(1.02);
+}
+    .device-card {
+  border-radius: 14px;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* card lift */
+.device-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 35px rgba(56, 189, 248, 0.25);
+}
+
+/* image zoom */
+.device-card img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.device-card:hover img {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+
+/* text color shift */
+.device-card h5 {
+  transition: color 0.25s ease;
+}
+
+.device-card:hover h5 {
+  color: #38bdf8;
+}
+
+/* body spacing stays clean */
+.device-card .card-body {
+  transition: transform 0.25s ease;
+}
+</style>
+  </div>
+
+</div>
+<footer style="background:#0f172a; border-top:1px solid #1e293b; margin-top:60px;">
+  <div style="
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:30px;
+    color:#cbd5f5;
+    font-family:Arial, sans-serif;
+  ">
+
+
+    <div>
+      <h3 style="color:#38bdf8; margin-bottom:15px;">🎮 Game Shop</h3>
+      <p style="line-height:1.6; font-size:14px;">
+        შენი გეიმინგ სივრცე — თამაშები, მოწყობილობები და ყველაფერი,
+        რაც ნამდვილ გეიმერს სჭირდება.
+      </p>
+    </div>
+
+
+    <div>
+      <h4 style="color:white; margin-bottom:15px;">ნავიგაცია</h4>
+      <ul style="list-style:none; padding:0; line-height:2;">
+        <li><a href="/" style="color:#94a3b8; text-decoration:none;">მთავარი</a></li>
+        <li><a href="/devices" style="color:#94a3b8; text-decoration:none;">Devices</a></li>
+        <li><a href="/about" style="color:#94a3b8; text-decoration:none;">ჩვენს შესახებ</a></li>
+        <li><a href="/contact" style="color:#94a3b8; text-decoration:none;">კონტაქტი</a></li>
+      </ul>
+    </div>
+
+    <!-- Info -->
+    <div>
+      <h4 style="color:white; margin-bottom:15px;">რატომ ჩვენ?</h4>
+      <ul style="list-style:none; padding:0; line-height:2; font-size:14px;">
+        <li>🔥 თანამედროვე თამაშები</li>
+        <li>⚡ სწრაფი ნავიგაცია</li>
+        <li>🎯 გეიმერზე მორგებული დიზაინი</li>
+      </ul>
+    </div>
+
+ <div>
+  <h4 style="color:white; margin-bottom:15px; text-align:center;">TBC EDUCATION LOGO</h4>
+  <div style="display:flex; justify-content:center;">
+    <a href="https://tbcbank.ge/ka/tbc-education"
+       style="display:inline-block;
+              background: #0d6efd; /* ლურჯი ფონზე */
+              padding: 10px;
+              border-radius: 16px;
+              transition: all 0.3s ease;
+              box-shadow: 0 4px 15px rgba(0,123,255,0.4);">
+
+      <img src="{{ url_for('static', filename='tbc-logo.png') }}"
+           alt="TBC Logo"
+           style="width:50px;
+                  height:50px;
+                  object-fit:cover;
+                  border-radius:12px;
+                  transition: transform 0.3s ease;">
+    </a>
+  </div>
+</div>
+
+<script>
+  const tbcLogo = document.querySelector('a[href="https://tbcbank.ge/ka/tbc-education"] img');
+  tbcLogo.addEventListener('mouseover', () => {
+    tbcLogo.style.transform = 'scale(1.15)';
+  });
+  tbcLogo.addEventListener('mouseout', () => {
+    tbcLogo.style.transform = 'scale(1)';
+  });
+</script>
+  </div>
+
+
+  <div style="
+    text-align:center;
+    padding:15px;
+    font-size:13px;
+    color:#64748b;
+    border-top:1px solid #1e293b;
+  ">
+    © 2026 Game Shop • All rights reserved
+  </div>
+</footer>
+
+{% endblock %}

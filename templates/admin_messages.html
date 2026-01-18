@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Admin Messages{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center"> შემოსული მესიჯები</h2>
+
+{% if messages %}
+<div class="row g-4">
+  {% for m in messages %}
+  <div class="col-md-6">
+    <div class="card bg-dark text-white border border-info">
+      <div class="card-body">
+        <h6 class="text-info">{{ m.email }}</h6>
+        <p class="small text-muted"></p>
+
+        <p>{{ m.message }}</p>
+
+        <form method="POST"
+              action="{{ url_for('delete_message', id=m.id) }}">
+          <button class="btn btn-sm btn-danger">
+            წაშლა
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="text-center text-muted">მესიჯები არ არის</p>
+{% endif %}
+{% endblock %}

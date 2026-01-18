@@ -1,0 +1,663 @@
+{% extends "base.html" %}
+{% block title %}Devices{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 d-flex align-items-center" >
+    <i class="fas fa-laptop me-2"></i>
+    ტექნიკა
+</h2>
+
+{% if is_admin %}
+<a href="{{ url_for('add_device') }}" class="btn btn-success mb-3">
+    ➕ პროდუქტის დამატება
+</a>
+{% endif %}
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+
+{% set prices = ["159 ₾", "69 ₾", "149 ₾", "599 ₾",
+                 "399 ₾", "1799 ₾", "189 ₾", "1359 ₾",
+                 "1299 ₾", "549 ₾", "799 ₾", "2599 ₾",
+                 "159 ₾", "349 ₾", "499 ₾", "1299 ₾"] %}
+
+{% for device in devices %}
+  <div class="col">
+    <a href="{{ url_for('device_detail', id=device.id) }}" style="text-decoration:none; color:inherit;">
+      <div class="card bg-dark text-white h-100 position-relative">
+
+        <img src="{{ url_for('static', filename=device.image) if device.image else url_for('static', filename='gaming-pc-background-wpu7jvd2zqd9qdwh.jpg') }}"
+             class="card-img-top"
+             style="height:200px; object-fit:cover;">
+
+        <span style="
+          position:absolute;
+          top:15px;
+          right:15px;
+          background:#22c55e;
+          color:black;
+          padding:6px 14px;
+          border-radius:14px;
+          font-weight:bold;
+        ">
+          {{ prices[loop.index0] if loop.index0 < prices|length else "— ₾" }}
+        </span>
+
+        <div class="card-body">
+          <h5 class="card-title">{{ device.title }}</h5>
+          <p class="card-text">{{ device.description }}</p>
+
+          {% if is_admin %}
+          <div class="d-flex gap-2">
+            <form method="post" action="{{ url_for('delete_device', id=device.id) }}">
+              <button class="btn btn-danger btn-sm">წაშლა</button>
+            </form>
+
+            <a href="{{ url_for('edit_device', id=device.id) }}" class="btn btn-warning btn-sm">
+               Edit
+            </a>
+          </div>
+          {% endif %}
+
+        </div>
+
+      </div>
+    </a>
+  </div>
+{% endfor %}
+
+</div>
+
+{% if is_admin %}
+<a href="{{ url_for('trash') }}" class="btn btn-warning mt-4">Trash</a>
+{% endif %}
+<section style=" padding:100px 0; margin-top:80px;">
+
+  <div class="container">
+
+
+
+
+     <div class="carousel-container" style="max-width:800px; margin:auto; position:relative; overflow:hidden; border-radius:15px; box-shadow:0 12px 25px rgba(0,0,0,0.5); height:400px;">
+
+  <!-- Slides -->
+  <div class="carousel-slide-wrapper" style="width:100%; height:100%; position:relative;">
+    <div class="carousel-slide" style="display:block; position:absolute; top:0; left:0; width:100%; height:100%;">
+      <img src="{{ url_for('static', filename='117972-nintendo-switch-neon-blue-neon-red-package-front-1200x675.avif') }}"
+           style="width:100%; height:100%; object-fit:cover; border-radius:15px; box-shadow:0 0 25px #00bfff;">
+    </div>
+    <div class="carousel-slide" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%;">
+      <img src="{{ url_for('static', filename='esq240112-digital-ecomm-playstationps5-0305-679133a09328d.avif') }}"
+           style="width:100%; height:100%; object-fit:cover; border-radius:15px; box-shadow:0 0 25px orange;">
+    </div>
+    <div class="carousel-slide" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%;">
+      <img src="{{ url_for('static', filename='Best-PC-Accessories-Required-for-Gaming.jpg') }}"
+           style="width:100%; height:100%; object-fit:cover; border-radius:15px; box-shadow:0 0 25px lime;">
+    </div>
+  </div>
+
+  <!-- Prev / Next buttons -->
+  <button class="prev-btn" style="position:absolute; top:50%; left:10px; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:white; border:none; padding:10px; border-radius:50%; cursor:pointer; font-size:18px; z-index:10;">&#10094;</button>
+  <button class="next-btn" style="position:absolute; top:50%; right:10px; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:white; border:none; padding:10px; border-radius:50%; cursor:pointer; font-size:18px; z-index:10;">&#10095;</button>
+</div>
+
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-slide");
+const prevBtn = document.querySelector(".prev-btn");
+const nextBtn = document.querySelector(".next-btn");
+
+// Function to show a slide with fade
+function showSlide(n) {
+    slides.forEach((s, i) => {
+        s.style.opacity = 0;
+        s.style.transition = "opacity 0.7s ease";
+        s.style.display = "none";
+    });
+    slides[n].style.display = "block";
+    setTimeout(() => slides[n].style.opacity = 1, 50);
+}
+
+// Next / Prev functions
+function nextSlide() {
+    slideIndex = (slideIndex + 1) % slides.length;
+    showSlide(slideIndex);
+}
+
+function prevSlide() {
+    slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+    showSlide(slideIndex);
+}
+
+// Button events (only manual navigation)
+prevBtn.addEventListener("click", prevSlide);
+nextBtn.addEventListener("click", nextSlide);
+
+// Initialize first slide
+showSlide(slideIndex);
+</script>
+
+<style>
+/* Container */
+.carousel-container {
+  max-width: 800px;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+  height: 400px;
+  background: #111;
+}
+
+/* Slides wrapper */
+.carousel-slide-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Individual slides */
+.carousel-slide {
+  position: absolute;
+  top:0; left:0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.7s ease; /* smooth fade */
+}
+.carousel-slide.active {
+  opacity: 1;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+/* Hover zoom effect */
+.carousel-slide img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1) saturate(1.2);
+}
+
+/* Buttons */
+.prev-btn, .next-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  z-index: 10;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.prev-btn:hover, .next-btn:hover {
+  background: rgba(0,0,0,0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Neon shadows for buttons */
+.prev-btn {
+  box-shadow: 0 0 15px #00bfff, 0 0 25px #00bfff;
+}
+.next-btn {
+  box-shadow: 0 0 15px #ff8c00, 0 0 25px #ff8c00;
+}
+
+/* Indicators (optional) */
+.carousel-indicators {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.carousel-indicators span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.carousel-indicators span.active {
+  background: #00bfff;
+  transform: scale(1.3);
+  box-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .carousel-container {
+    height: 300px;
+  }
+  .prev-btn, .next-btn {
+    padding: 8px;
+    font-size: 16px;
+  }
+}
+</style>
+
+
+
+
+
+
+
+
+    <!-- SECTION TITLE -->
+    <div style="text-align:center; margin-bottom:80px;">
+      <h2 style="
+        color:#38bdf8;
+        font-size:42px;
+        text-shadow:0 0 15px #38bdf8;
+        margin-bottom:20px;
+      ">
+         Game Store
+      </h2>
+      <p style="
+        color:#cbd5e1;
+        font-size:18px;
+        max-width:800px;
+        margin:auto;
+        line-height:1.8;
+      ">
+        ყველაფერი, რაც ნამდვილ გეიმერს სჭირდება — მაღალი ხარისხი, კომფორტი და მაქსიმალური შესრულება.
+        აქ იპოვი საუკეთესო გეიმინგ აქსესუარებს ყველა სტილის მოთამაშისთვის.
+      </p>
+    </div>
+
+
+    <div style="
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:40px;
+      margin-bottom:100px;
+    ">
+
+      <!-- CARD -->
+      <div style="
+        background:#020617;
+        border:1px solid #1e293b;
+        border-radius:20px;
+        padding:35px;
+        text-align:center;
+        transition:0.4s;
+      "
+      onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 40px rgba(56,189,248,0.35)'"
+      onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
+
+
+
+        <div style="font-size:50px; margin-bottom:20px;">🖱️</div>
+        <h3 style="color:#38bdf8; margin-bottom:15px;">Gaming Mouse</h3>
+        <p style="color:#cbd5e1; font-size:15px; line-height:1.7;">
+          ზუსტი სენსორი, სწრაფი რეაგირება და ერგონომიული დიზაინი,
+          რომელიც გაძლევს უპირატესობას ყველა ბრძოლაში.
+        </p>
+      </div>
+
+      <div style="background:#020617; border:1px solid #1e293b; border-radius:20px; padding:35px; text-align:center;"
+      onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 40px rgba(56,189,248,0.35)'"
+      onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
+        <div style="font-size:50px; margin-bottom:20px;">⌨️</div>
+        <h3 style="color:#38bdf8;">Mechanical Keyboard</h3>
+        <p style="color:#cbd5e1; line-height:1.7;">
+          მექანიკური კლავიატურები RGB განათებით,
+          სწრაფი რეაგირებით და გამძლე კონსტრუქციით.
+        </p>
+      </div>
+
+      <div style="background:#020617; border:1px solid #1e293b; border-radius:20px; padding:35px; text-align:center;"
+      onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 40px rgba(56,189,248,0.35)'"
+      onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
+        <div style="font-size:50px; margin-bottom:20px;">🎧</div>
+        <h3 style="color:#38bdf8;">Gaming Headset</h3>
+        <p style="color:#cbd5e1; line-height:1.7;">
+          სივრცული ხმა, ძლიერი ბასი და მიკროფონი,
+          რომელიც უზრუნველყოფს სუფთა კომუნიკაციას.
+        </p>
+      </div>
+
+      <div style="background:#020617; border:1px solid #1e293b; border-radius:20px; padding:35px; text-align:center;"
+      onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 40px rgba(56,189,248,0.35)'"
+      onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
+        <div style="font-size:50px; margin-bottom:20px;">🪑</div>
+        <h3 style="color:#38bdf8;">Gaming Chair</h3>
+        <p style="color:#cbd5e1; line-height:1.7;">
+          მაქსიმალური კომფორტი ხანგრძლივი გეიმინგ სესიებისთვის,
+          რეგულირებადი პოზიცია და პრემიუმ მასალები.
+        </p>
+      </div>
+
+    </div>
+<div style="
+  max-width:1400px;
+  margin:80px auto;
+  padding:0 20px;
+">
+
+
+
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:30px;
+  ">
+
+
+    <div style="
+      background:#020617;
+      border:1px solid #1e293b;
+      border-radius:20px;
+      padding:35px;
+      text-align:center;
+      transition:0.4s;
+    "
+    onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 40px rgba(56,189,248,0.35)'"
+    onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
+
+      <div style="font-size:50px; margin-bottom:20px;">🖥️</div>
+      <h3 style="color:#38bdf8; margin-bottom:15px;">Gaming Monitor</h3>
+      <p style="color:#cbd5e1; line-height:1.7;">
+        მაღალი refresh rate, დაბალი response time და მკვეთრი ფერები
+        მაქსიმალურად სუფთა გეიმინგ გამოცდილებისთვის.
+      </p>
+    </div>
+
+
+    <div style="
+      background:#020617;
+      border:1px solid #1e293b;
+      border-radius:20px;
+      padding:35px;
+      text-align:center;
+      transition:0.4s;
+    "
+    onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 40px rgba(56,189,248,0.35)'"
+    onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
+
+      <div style="font-size:50px; margin-bottom:20px;">🎮</div>
+      <h3 style="color:#38bdf8; margin-bottom:15px;">PlayStation</h3>
+      <p style="color:#cbd5e1; line-height:1.7;">
+        ექსკლუზიური თამაშები, ძლიერი გრაფიკა და უსწრაფესი ჩატვირთვა
+        ნამდვილი კონსოლური გეიმინგისთვის.
+      </p>
+    </div>
+
+
+    <div style="
+      background:#020617;
+      border:1px solid #1e293b;
+      border-radius:20px;
+      padding:35px;
+      text-align:center;
+      transition:0.4s;
+    "
+    onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 40px rgba(56,189,248,0.35)'"
+    onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
+
+      <div style="font-size:50px; margin-bottom:20px;">🕹️</div>
+      <h3 style="color:#38bdf8; margin-bottom:15px;">Nintendo</h3>
+      <p style="color:#cbd5e1; line-height:1.7;">
+        სახალისო გეიმფლეი, უნიკალური ფრენჩაიზები და პორტატული შესაძლებლობები
+        ყველა ასაკისთვის.
+      </p>
+    </div>
+
+
+    <div style="
+      background:#020617;
+      border:1px solid #1e293b;
+      border-radius:20px;
+      padding:35px;
+      text-align:center;
+      transition:0.4s;
+    "
+    onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 40px rgba(56,189,248,0.35)'"
+    onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
+
+      <div style="font-size:50px; margin-bottom:20px;">📱</div>
+      <h3 style="color:#38bdf8; margin-bottom:15px;">Gaming Phone</h3>
+      <p style="color:#cbd5e1; line-height:1.7;">
+        ძლიერი პროცესორი, მაღალი Hz ეკრანი და გეიმინგზე მორგებული სისტემა
+        მობილური მოთამაშეებისთვის.
+      </p>
+    </div>
+
+  </div>
+</div>
+    <!-- BIG INFO BLOCK -->
+    <div style="
+      background:linear-gradient(145deg,#020617,#020617);
+      border:1px solid #1e293b;
+      border-radius:30px;
+      padding:60px;
+      text-align:center;
+      box-shadow:0 0 60px rgba(56,189,248,0.15);
+    ">
+      <h2 style="color:#38bdf8; margin-bottom:25px; text-shadow:0 0 12px #38bdf8;">
+        რატომ ჩვენი აქსესუარები?
+      </h2>
+      <p style="color:#cbd5e1; font-size:17px; max-width:900px; margin:auto; line-height:1.9;">
+        ჩვენ ვარჩევთ მხოლოდ იმ აქსესუარებს, რომლებიც რეალურად ამაღლებს
+        შენს გეიმინგ გამოცდილებას. ხარისხი, სანდოობა და თანამედროვე დიზაინი —
+        ყველაფერი ერთ სივრცეში, ნამდვილი გეიმერებისთვის.
+      </p>
+    </div>
+
+  </div>
+
+
+<style>
+/* Fancy hover + transition effect for all cards */
+.card,
+div[style*="background:#020617"] {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(.4,0,.2,1),
+              box-shadow 0.45s ease,
+              border-color 0.45s ease;
+}
+
+.card:hover,
+div[style*="background:#020617"]:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(56,189,248,0.45);
+  border-color: #38bdf8;
+}
+
+.card img,
+div[style*="background:#020617"] img {
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.card:hover img,
+div[style*="background:#020617"]:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.15) contrast(1.1);
+}
+
+.card h5,
+div[style*="background:#020617"] h3 {
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.card:hover h5,
+div[style*="background:#020617"]:hover h3 {
+  color: #38bdf8;
+  text-shadow: 0 0 12px rgba(56,189,248,0.9);
+}
+
+/* Optional subtle glow overlay */
+.card::after,
+div[style*="background:#020617"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(56,189,248,0.2), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.card:hover::after,
+div[style*="background:#020617"]:hover::after {
+  opacity: 1;
+}
+</style>
+
+   <footer style="background:#0f172a; border-top:1px solid #1e293b; margin-top:60px;">
+  <div style="
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:30px;
+    color:#cbd5f5;
+    font-family:Arial, sans-serif;
+  ">
+
+
+    <div>
+      <h3 style="color:#38bdf8; margin-bottom:15px;">🎮 Game Shop</h3>
+      <p style="line-height:1.6; font-size:14px;">
+        შენი გეიმინგ სივრცე — თამაშები, მოწყობილობები და ყველაფერი,
+        რაც ნამდვილ გეიმერს სჭირდება.
+      </p>
+    </div>
+
+
+    <div>
+      <h4 style="color:white; margin-bottom:15px;">ნავიგაცია</h4>
+      <ul style="list-style:none; padding:0; line-height:2;">
+        <li><a href="/" style="color:#94a3b8; text-decoration:none;">მთავარი</a></li>
+        <li><a href="/devices" style="color:#94a3b8; text-decoration:none;">Devices</a></li>
+        <li><a href="/about" style="color:#94a3b8; text-decoration:none;">ჩვენს შესახებ</a></li>
+        <li><a href="/contact" style="color:#94a3b8; text-decoration:none;">კონტაქტი</a></li>
+      </ul>
+    </div>
+
+    <!-- Info -->
+    <div>
+      <h4 style="color:white; margin-bottom:15px;">რატომ ჩვენ?</h4>
+      <ul style="list-style:none; padding:0; line-height:2; font-size:14px;">
+        <li>🔥 თანამედროვე თამაშები</li>
+        <li>⚡ სწრაფი ნავიგაცია</li>
+        <li>🎯 გეიმერზე მორგებული დიზაინი</li>
+      </ul>
+    </div>
+
+ <div>
+  <h4 style="color:white; margin-bottom:15px; text-align:center;">TBC EDUCATION LOGO</h4>
+  <div style="display:flex; justify-content:center;">
+    <a href="https://tbcbank.ge/ka/tbc-education"
+       style="display:inline-block;
+              background: #0d6efd; /* ლურჯი ფონზე */
+              padding: 10px;
+              border-radius: 16px;
+              transition: all 0.3s ease;
+              box-shadow: 0 4px 15px rgba(0,123,255,0.4);">
+
+      <img src="{{ url_for('static', filename='tbc-logo.png') }}"
+           alt="TBC Logo"
+           style="width:50px;
+                  height:50px;
+                  object-fit:cover;
+                  border-radius:12px;
+                  transition: transform 0.3s ease;">
+    </a>
+  </div>
+</div>
+
+<script>
+  const tbcLogo = document.querySelector('a[href="https://tbcbank.ge/ka/tbc-education"] img');
+  tbcLogo.addEventListener('mouseover', () => {
+    tbcLogo.style.transform = 'scale(1.15)';
+  });
+  tbcLogo.addEventListener('mouseout', () => {
+    tbcLogo.style.transform = 'scale(1)';
+  });
+</script>
+  </div>
+
+
+  <div style="
+    text-align:center;
+    padding:15px;
+    font-size:13px;
+    color:#64748b;
+    border-top:1px solid #1e293b;
+  ">
+    © 2026 Game Shop • All rights reserved
+  </div>
+</footer>
+    <button id="scrollTopBtn"
+        title="Scroll to top"
+        style="
+          position: fixed;
+          bottom: 30px;
+          right: 30px;
+          z-index: 1000;
+          border: none;
+          outline: none;
+          background-color: #0d6efd;
+          color: white;
+          cursor: pointer;
+          padding: 12px 16px;
+          border-radius: 50%;
+          font-size: 18px;
+          box-shadow: 0 4px 15px rgba(0,123,255,0.4);
+          transition: all 0.3s ease;
+          display: none;
+        ">
+  ↑
+</button>
+
+<script>
+  // Button
+  const scrollBtn = document.getElementById("scrollTopBtn");
+
+  // Show button when scrolled down 200px
+  window.onscroll = function() {
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      scrollBtn.style.display = "block";
+    } else {
+      scrollBtn.style.display = "none";
+    }
+  };
+
+  // Scroll to top when clicked
+  scrollBtn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+  // Hover effect
+  scrollBtn.addEventListener("mouseover", () => {
+    scrollBtn.style.transform = "scale(1.2)";
+    scrollBtn.style.backgroundColor = "#0b5ed7";
+  });
+  scrollBtn.addEventListener("mouseout", () => {
+    scrollBtn.style.transform = "scale(1)";
+    scrollBtn.style.backgroundColor = "#0d6efd";
+  });
+</script>
+{% endblock %}

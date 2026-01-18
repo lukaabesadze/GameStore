@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Game Shop{% endblock %}</title>
+
+    <link rel="icon" type="image/png"
+          href="{{ url_for('static', filename='ChatGPT Image Dec 29, 2025, 02_06_05 PM.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='gameweb.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar-custom {
+            background: #0f172a;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .navbar-nav .nav-link {
+            color: white;
+            font-size: 18px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #38bdf8;
+        }
+    </style>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="container mt-3">
+      {% for category, message in messages %}
+        <div class="alert alert-success text-center">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+</head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<body>
+<canvas id="particles-bg"></canvas>
+<style>
+#particles-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+</style>
+<script>
+const canvas = document.getElementById("particles-bg");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+resize();
+addEventListener("resize", resize);
+
+let particles = Array.from({ length: 80 }, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 2 + 1,
+  dx: (Math.random() - 0.5) * 0.6,
+  dy: (Math.random() - 0.5) * 0.6
+}));
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "rgba(56,189,248,0.6)";
+  particles.forEach(p => {
+    p.x += p.dx;
+    p.y += p.dy;
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+
+
+
+
+<div class="modal fade" id="contactModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <form method="POST" action="{{ url_for('contact') }}">
+
+        <div class="modal-header">
+          <h5 class="modal-title">დაგვიკავშირდი</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+       <div class="modal-body">
+
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input type="email"
+           name="email"
+           class="form-control"
+           placeholder="შეიყვანეთ თქვენი ელფოსტა"
+           required>
+    <small class="text-muted">
+      მაგ: example@gmail.com
+    </small>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Password</label>
+    <input type="password"
+           name="password"
+           class="form-control"
+           placeholder="შეიყვანეთ პაროლი"
+           required>
+    <small class="text-muted">
+      მინიმუმ 6 სიმბოლო
+    </small>
+  </div>
+
+
+
+
+
+
+
+
+
+
+  <div class="mb-3">
+    <label class="form-label">Message</label>
+    <textarea name="message"
+              class="form-control"
+              rows="4"
+              placeholder="აქ ჩაწერეთ შეტყობინება..."
+              required></textarea>
+    <small class="text-muted">
+      აღწერეთ თქვენი შეკითხვა ან პრობლემა
+    </small>
+  </div>
+
+</div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary w-100">
+            გაგზავნა
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<div id="particles-js"></div>
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+
+<a class="navbar-brand d-flex align-items-center gap-3 text-white"
+   href="{{ url_for('home') }}">
+
+    <img src="{{ url_for('static', filename='ChatGPT Image Dec 29, 2025, 02_06_05 PM.png') }}"
+         alt="Game Shop Logo"
+         style="
+            height:52px;
+            width:52px;
+            object-fit:cover;
+            border-radius:14px;
+            box-shadow:
+              0 0 12px rgba(56,189,248,0.6),
+              0 0 28px rgba(56,189,248,0.35);
+            transition:0.3s;
+         "
+         onmouseover="this.style.boxShadow='0 0 18px rgba(56,189,248,0.9), 0 0 40px rgba(56,189,248,0.6)'"
+         onmouseout="this.style.boxShadow='0 0 12px rgba(56,189,248,0.6), 0 0 28px rgba(56,189,248,0.35)'"
+    >
+
+    <span style="font-weight:600; letter-spacing:0.5px;">
+        Game Shop
+    </span>
+</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+
+
+    <li class="nav-item">
+        <a class="nav-link d-flex align-items-center gap-2 contact-link"
+           href="#"
+           data-bs-toggle="modal"
+           data-bs-target="#contactModal">
+            <i class="bi bi-send"></i>
+            <span>კონტაქტი</span>
+        </a>
+    </li>
+
+
+
+
+    <li class="nav-item">
+    <a class="nav-link ms-3 d-flex align-items-center" href="{{ url_for('devices') }}">
+        <i class="fas fa-laptop me-2" style="color:#6c757d;"></i>
+        ტექნიკა
+    </a>
+</li>
+
+{% if session.get("is_logged") %}
+
+    {% if session.get("is_admin") %}
+
+        <!-- ADMIN -->
+        <li class="nav-item dropdown ms-3">
+    <a class="nav-link dropdown-toggle d-flex align-items-center"
+       href="#"
+       data-bs-toggle="dropdown">
+
+        <img src="{{ url_for('static', filename='3075fae3-4878-44d6-a7f5-c8142812f7f7.png') }}"
+             style="height:35px;width:35px;border-radius:50%;object-fit:cover;margin-right:6px;">
+        Admin
+    </a>
+
+    <ul class="dropdown-menu dropdown-menu-end">
+
+        <li>
+            <a class="dropdown-item" href="{{ url_for('home') }}">
+                👤 Profile
+            </a>
+        </li>
+
+        <li>
+            <a class="dropdown-item" href="{{ url_for('admin_messages') }}">
+                📩 შემოსული მესიჯები
+            </a>
+        </li>
+
+        <li><hr class="dropdown-divider"></li>
+
+        <li>
+            <a class="dropdown-item text-danger" href="{{ url_for('logout') }}">
+                Logout
+            </a>
+        </li>
+
+    </ul>
+</li>
+    {% else %}
+
+        <!-- USER -->
+        <li class="nav-item dropdown ms-3">
+            <a class="nav-link dropdown-toggle d-flex align-items-center"
+               href="#"
+               data-bs-toggle="dropdown">
+
+                <i class="fas fa-user-circle me-2" style="font-size:22px;"></i>
+                User
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                    <a class="dropdown-item text-danger" href="{{ url_for('logout') }}">
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+    {% endif %}
+
+{% else %}
+
+
+    <li class="nav-item">
+        <a class="nav-link ms-3 d-flex align-items-center" href="{{ url_for('login') }}">
+            <i class="fas fa-user-shield me-2" style="color:#6c757d;"></i>
+            Login
+        </a>
+    </li>
+
+{% endif %}
+
+</ul>
+        </div>
+    </div>
+</nav>
+
+
+<div class="container py-4">
+    {% block content %}{% endblock %}
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+</body>
+</html>

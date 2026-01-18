@@ -1,0 +1,367 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: #ffffff;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+.game-card {
+  width: 500px;
+  background: #111;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+  transition: transform 0.3s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-10px);
+}
+
+.game-card img {
+  width: 100%;
+}
+
+.game-info {
+  padding: 20px;
+  text-align: center;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #4f46e5;
+  margin-bottom: 15px;
+}
+
+.buy-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #4f46e5;
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+}
+
+/* SHOP GRID */
+.shop-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.shop-item {
+  background: #111827;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
+}
+
+.shop-item:hover {
+  transform: translateY(-8px);
+}
+
+.shop-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.shop-item-body {
+  padding: 20px;
+}
+
+.shop-item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.shop-item-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #22c55e;
+}
+
+.shop-item-btn {
+  background: #3b82f6;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+}
+
+.shop-item-btn:hover {
+  background: #2563eb;
+}
+
+
+.site-footer {
+
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: #020617;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+}
+
+.footer-links a {
+  margin-left: 15px;
+  color: #94a3b8;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #3b82f6;
+}
+
+
+@media (max-width: 900px) {
+  .shop-items {
+    grid-template-columns: 1fr;
+  }
+
+  .game-card {
+    width: 100%;
+  }
+}
+
+
+.video-box {
+  margin-top: 25px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(56,189,248,0.25);
+}
+
+.video-box iframe {
+  width: 100%;
+  height: 415px;
+  border: none;
+}
+.section-title {
+  text-align: center;
+  margin: 70px 0 30px;
+}
+
+.section-title h2 {
+  color: #38bdf8;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.section-title p {
+  color: #94a3b8;
+  font-size: 16px;
+  margin-top: 20px;
+}
+.small-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.small-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.small-card-title {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+
+
+
+
+
+/* HERO SECTION */
+.hero {
+  padding: 70px 0;
+}
+
+.hero-wrapper {
+  display: grid;
+  grid-template-columns: 2.4fr 1fr;
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* MAIN CARD */
+.hero-main {
+  display: flex;
+  background: #020617;
+  color: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.55);
+}
+
+.hero-main img {
+  width: 48%;
+  object-fit: cover;
+}
+
+.hero-content {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-content h1 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #cbd5f5;
+  margin-bottom: 15px;
+}
+
+.hero-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.hero-price {
+  font-size: 26px;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+.hero-buy {
+  background: #38bdf8;
+  color: black;
+  padding: 12px 22px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* SIDE CARDS */
+.hero-side {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.hero-mini {
+  background: #020617;
+  color: white;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+
+.hero-mini img {
+  width: 95px;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.hero-mini h5 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.hero-mini span {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .hero-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-main {
+    flex-direction: column;
+  }
+
+  .hero-main img {
+    width: 100%;
+    height: 260px;
+  }
+
+  .hero-side {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+/* Contact nav link */
+.contact-link {
+  font-size: 1.1rem;
+  opacity: 0.85;              /* თეთრი აღარ ჭრის თვალს */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.contact-link i {
+  font-size: 1rem;
+}
+
+.contact-link:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+.navbar .dropdown-toggle img {
+  transition: transform 0.3s ease;
+}
+
+.navbar .dropdown-toggle img:hover {
+  transform: scale(1.2);
+}
+
+
+
+
+
+
+
+
+
+
+
+

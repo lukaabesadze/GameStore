@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height:100vh;">
+    <div style="
+        background:rgba(2,6,23,0.9);
+        padding:30px;
+        border-radius:14px;
+        max-width:420px;
+        width:100%;
+        box-shadow:0 0 30px rgba(0,0,0,0.55);
+    ">
+
+        <h3 class="text-center mb-3">Register</h3>
+
+        <form method="POST"
+              action="{{ url_for('register') }}"
+              enctype="multipart/form-data">
+
+            <input class="form-control mb-3"
+                   type="email"
+                   name="email"
+                   placeholder="Email"
+                   required>
+
+            <input class="form-control mb-3"
+                   type="password"
+                   name="password"
+                   placeholder="Password"
+                   required>
+
+            <select class="form-select mb-3" name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <select class="form-select mb-3" name="country" required>
+                <option value="">Select Country</option>
+                <option value="Georgia">Georgia</option>
+                <option value="USA">USA</option>
+            </select>
+
+            <input class="form-control mb-3"
+                   type="file"
+                   name="photo"
+                   accept="image/*">
+
+            <button type="submit" class="btn btn-primary w-100">
+                Register
+            </button>
+        </form>
+
+        <hr>
+
+        {% for user in users %}
+            <div class="mb-2 text-white">
+                <b>{{ user.email }}</b><br>
+                {{ user.gender }} | {{ user.country }}
+
+                <form method="POST"
+                      action="{{ url_for('delete_user', user_id=user.id) }}">
+                    <button class="btn btn-danger btn-sm mt-1">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

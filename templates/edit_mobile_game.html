@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ game_title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">რედაქტირება: {{ game_title }}</h2>
+
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <input type="text" name="desc" class="form-control" value="{{ game.desc }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Details</label>
+      <textarea name="details" class="form-control" rows="4" required>{{ game.details }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Category</label>
+      <select name="category" class="form-select" required>
+        <option value="Action" {% if game.category=="Action" %}selected{% endif %}>Action</option>
+        <option value="Strategy" {% if game.category=="Strategy" %}selected{% endif %}>Strategy</option>
+        <option value="Adventure" {% if game.category=="Adventure" %}selected{% endif %}>Adventure</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">შენახვა</button>
+    <a href="{{ url_for('mobile_games') }}" class="btn btn-secondary">უკან</a>
+  </form>
+</div>
+{% endblock %}
